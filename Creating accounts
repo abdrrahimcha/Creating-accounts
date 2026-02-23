@@ -1,0 +1,66 @@
+#Python
+accounts = []
+passwords = []
+locked = []
+total_failed_attempts = 0
+
+while True:
+    print("\n1- إنشاء حساب\n2- تسجيل الدخول\n3- إحصائيات\n4- خروج")
+    choice = input("أدخل رقم الخيار: ")
+
+    if choice == "1":
+        name = input("أدخل اسم المستخدم: ")
+        
+        while not name.strip() or len(name) <= 4 or name in accounts:
+            if not name.strip():
+                print("خطأ: لا يمكن ترك الاسم فارغاً")
+            elif len(name) <= 4:
+                print("خطأ: يجب أن يكون الاسم أكثر من 4 حروف")
+            elif name in accounts:
+                print("خطأ: اسم المستخدم موجود مسبقاً")
+            name = input("حاول مرة أخرى: ")
+
+        
+        password = input("أدخل كلمة المرور: ")
+        while len(password) < 6 or not any(c.isdigit() for c in password):
+            print("خطأ: يجب أن تكون 6 رموز على الأقل وتحتوي على رقم")
+            password = input("حاول مرة أخرى: ")
+
+        accounts.append(name)
+        passwords.append(password)
+        locked.append(False)
+        print("تم إنشاء الحساب بنجاح!")
+
+    elif choice == "2":
+        name = input("أدخل اسم المستخدم: ")
+        if name not in accounts:
+            print("اسم المستخدم غير موجود.")
+            continue
+            
+        index = accounts.index(name)
+        if locked[index]:
+            print("هذا الحساب مقفل حالياً!")
+            continue
+
+        attempts = 0
+        while attempts < 3:
+            pwd_input = input("أدخل كلمة المرور: ")
+            if pwd_input == passwords[index]:
+                print(f"مرحباً بك يا {name}")
+                break
+            else:
+                attempts += 1
+                total_failed_attempts += 1
+                print(f"كلمة مرور خاطئة! المحاولات المتبقية: {3 - attempts}")
+                
+        if attempts == 3:
+            locked[index] = True
+            print("تم قفل الحساب بسبب كثرة المحاولات الخاطئة.")
+
+    elif choice == "3":
+        print(f"عدد الحسابات المسجلة: {len(accounts)}")
+        print(f"إجمالي المحاولات الخاطئة: {total_failed_attempts}")
+
+    elif choice == "4":
+        break
+
